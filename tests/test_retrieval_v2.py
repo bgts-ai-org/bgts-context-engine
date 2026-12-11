@@ -131,6 +131,11 @@ def test_qualified_reference_keeps_its_container_and_suppresses_the_bare_tail():
     assert (None, "MongoDbService") in refs and (None, "getUser") in refs
 
 
+def test_qualified_common_verbs_remain_explicit():
+    refs = explicit_references("Session.get and `Cache.set` or store::update; `get`; please.get")
+    assert refs == [("Cache", "set"), ("Session", "get"), ("store", "update")]
+
+
 def test_looks_like_identifier_rules():
     assert looks_like_identifier("diff_command")
     assert looks_like_identifier("loginHandler")
@@ -459,6 +464,16 @@ def test_qualified_reference_resolves_inside_its_container():
     # Only the one inside JobsService, and at full strength: qualified, it is unambiguous.
     assert result.anchors == {"cs::Acme.Jobs::JobsService::CancelAsync": ["explicit"]}
     assert result.strength_of("cs::Acme.Jobs::JobsService::CancelAsync") == 1.0
+
+
+def test_qualified_common_verb_only_anchors_its_container():
+    repo = _ExplicitRepo()
+    repo.rows["get"] = [
+        {"symbol_id": "python::src.sessions::Session::get", "kind": "method"},
+        {"symbol_id": "python::src.cache::Cache::get", "kind": "method"},
+    ]
+    result = find_anchors(repo, task_text="Session.get ignores the timeout")
+    assert result.anchors == {"python::src.sessions::Session::get": ["explicit"]}
 
 
 def test_qualified_reference_falls_back_only_while_the_bare_name_is_specific():
