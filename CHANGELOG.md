@@ -7,6 +7,10 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep qualified method references such as `Session.get` as explicit retrieval anchors.
+
 ## [1.1.0] - 2026-11-02
 
 ### Added

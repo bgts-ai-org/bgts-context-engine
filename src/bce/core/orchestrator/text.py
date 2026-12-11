@@ -442,7 +442,11 @@ def explicit_references(text: str) -> list[tuple[str | None, str]]:
     qualified_tails: set[str] = set()
 
     def add(container: str | None, name: str) -> None:
-        if len(name) < MIN_TOKEN_LEN or _lower(name) in STOPWORDS:
+        if len(name) < MIN_TOKEN_LEN:
+            return
+        if is_stopword(name) and (
+            container is None or not _WORD_RE.fullmatch(container) or is_stopword(container)
+        ):
             return
         if (container, name) not in seen:
             seen.add((container, name))
