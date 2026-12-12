@@ -7,6 +7,10 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Incremental reindexing scopes Git changes and file paths to the indexed directory when it is inside a larger repository.
+
 ## [1.1.0] - 2026-11-02
 
 ### Added
