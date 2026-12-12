@@ -68,7 +68,7 @@ class FileChange:
     """A single file's change between two commits (deterministic, git-diff derived)."""
 
     status: str  # "added" | "modified" | "deleted"
-    path: str  # repo-relative POSIX path
+    path: str  # indexed-root-relative POSIX path
 
 
 def changed_files(
@@ -76,7 +76,7 @@ def changed_files(
     from_commit: str,
     to_commit: str = "HEAD",
 ) -> list[FileChange]:
-    """Return files changed between two commits via ``git diff --name-status``.
+    """Return changed files within root, with paths relative to that root.
 
     Rename/copy statuses are decomposed into a delete of the old path + an add of the new path, so
     the incremental indexer never has to special-case them. Results are sorted (path, status) for a
@@ -92,6 +92,7 @@ def changed_files(
                 "--name-status",
                 "-z",
                 "--no-renames",
+                "--relative",
                 f"{from_commit}",
                 f"{to_commit}",
             ],
