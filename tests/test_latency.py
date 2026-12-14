@@ -141,6 +141,23 @@ def test_the_embedding_overlaps_the_sources_before_the_semantic_one(monkeypatch)
     assert elapsed < 0.2 + slow_sources
 
 
+def test_context_keeps_explicit_anchors_when_the_query_embedding_is_zero(monkeypatch):
+    monkeypatch.setattr(enc_module, "build_default_encoder", enc_module.HashingEncoder)
+    store = _Store(["helper"], model=enc_module.HashingEncoder().model_id)
+    payload = orch.get_context_for_task(
+        _Repo(),
+        task_text="修复登录超时的问题",
+        explicit_symbols=["setup"],
+        store=store,
+        select=False,
+    )["payload"]
+
+    assert store.searches == 0
+    assert "zero" in payload["coverage"]["semantic_error"]
+    assert "explicit" in payload["anchors"]["setup"]
+    assert "semantic" not in payload["anchors"].get("helper", [])
+
+
 def test_no_query_is_sent_for_an_index_embedded_with_another_model(monkeypatch):
     class _Refusing(_Enc):
         def encode_query(self, text):  # pragma: no cover - the guard must stop before it

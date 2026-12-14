@@ -278,6 +278,9 @@ def _auto_semantic_candidates(
             vector = query_vector.result()[0]
         else:
             vector = _query_vector(encoder, task_text)[0]
+        if not any(vector):
+            # Cosine distance is undefined for a zero vector; tied rows are not evidence.
+            raise ValueError(get_translator().t("error.semantic_zero_vector"))
         hits = store.search(vector, limit=rows, repo_ids=repo_ids, kind="symbol")
     ids = _dedupe([hit["ref_id"] for hit in hits])
 

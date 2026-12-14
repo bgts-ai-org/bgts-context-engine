@@ -4,6 +4,7 @@
   "error.repo_not_indexed": "'{repo}' deposu henüz indekslenmedi.",
   "error.invalid_repo_url": "Geçersiz depo URL'si: {detail}",
   "error.remote_index_failed": "Uzak depo '{url}' indekslenemedi: {detail}",
+  "error.semantic_zero_vector": "Sorgu gömmesi sıfır vektörü olduğu için anlamsal arama atlandı.",
   "coverage.high": "Yüksek güven: seçim, {anchor_count} çapadan {strong_anchor_count} güçlü kanıtlı çapa üzerinde uzlaşıyor.",
   "coverage.medium": "Orta güven: çapalar yalnızca kısmen doğrulanmış; daha geniş bir bağlamla muhakeme önerilir.",
   "coverage.low": "Düşük güven: güçlü kanıtlı çapa yok (yalnızca zayıf veya tek kaynaklı eşleşmeler); insana disambiguation sorulması önerilir.",
