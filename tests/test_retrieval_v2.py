@@ -1286,7 +1286,7 @@ def test_auto_semantic_overfetches_and_skips_test_symbols(monkeypatch):
 
     class _Enc:
         def encode_query(self, text):
-            return [0.0]
+            return [1.0]
 
     monkeypatch.setattr(enc, "build_default_encoder", lambda: _Enc())
     ids = [f"py::tests.test_mod::::test_{i}#x" for i in range(10)] + [
@@ -1298,6 +1298,25 @@ def test_auto_semantic_overfetches_and_skips_test_symbols(monkeypatch):
     assert store.limits == [AUTO_SEMANTIC_LIMIT * 4]
     with_tests = _auto_semantic_candidates(store, "task", None, include_tests=True)
     assert with_tests == ids[:AUTO_SEMANTIC_LIMIT]
+
+
+@pytest.mark.parametrize(
+    ("task", "has_semantic_matches"),
+    [("修复登录超时的问题", False), ("исправить проблему", False), ("修复 login 超时", True)],
+)
+def test_auto_semantic_skips_zero_query_embeddings(monkeypatch, task, has_semantic_matches):
+    import bce.indexing.embedder.encoder as enc
+    from bce.tools.layer3.orchestration import _auto_semantic_or_none
+
+    monkeypatch.setattr(enc, "build_default_encoder", enc.HashingEncoder)
+    store = _Store(["py::app.mod::::fn#x"])
+    ids, error = _auto_semantic_or_none("t", store, task, None, None)
+    if has_semantic_matches:
+        assert ids == store.ids and error is None
+        assert store.limits
+    else:
+        assert ids is None and error is not None and "zero" in error
+        assert store.limits == []
 
 
 class _Savepoints:
@@ -1351,7 +1370,7 @@ def test_auto_semantic_sql_failure_stays_inside_a_savepoint(monkeypatch):
         model_id = "m-8"
 
         def encode_query(self, text):
-            return [0.0]
+            return [1.0]
 
     class _FailingStore:
         conn = _Savepoints()

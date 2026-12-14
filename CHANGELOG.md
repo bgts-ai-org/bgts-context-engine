@@ -7,6 +7,10 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Zero-vector query embeddings no longer add arbitrary semantic anchors; the remaining retrieval channels still run.
+
 ## [1.1.0] - 2026-11-02
 
 ### Added

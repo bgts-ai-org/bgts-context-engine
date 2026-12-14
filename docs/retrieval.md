@@ -49,6 +49,10 @@ evidence** each one brought, as a strength in `[0, 1]`.
 | `semantic` | Vector nearest neighbours of the task text, in rank order; every symbol has one vector per ~2000-character chunk of its text, so a long component can be found by the code in its middle | `0.9 / (1 + rank/scale)`: 0.9 at #1, 0.45 at rank `scale` — decays with the absolute rank, so a wider pool does not get a stronger tail. `scale` is the active [retrieval profile](#tuning)'s `semantic_rank_scale` (30 for both voyage and jina) | `max(30, 2K)` non-test hits |
 | `impact` | Callers and referrers (one hop) of the task's *dominant* anchors — the five strongest with combined strength ≥ 0.9 — the places a change to the named thing reaches; plus the symbols quoting one of a root's *namespaced string literals* (query keys, storage keys, route paths, i18n / config keys), which are its users through data | `0.7 · root · √(1 − users / pool)` with the usage pool; for a literal, `users` = the symbols quoting it against a quarter of the pool | a root with `pool` or more users is a hub (`cn()`) and nominates nothing; a literal quoted by a quarter of the pool (`'en-US'`) is a convention and nominates nothing, bare words (`'undefined'`, `'dark'`) are never keys |
 
+If the encoder returns a zero vector, automatic semantic retrieval is skipped and the reason is
+reported in `coverage.semantic_error`. Lexical and structural signals still run. The hashing
+encoder and existing indexes do not change.
+
 `K` is the requested answer size (`max_candidates`). The lexical, usage and semantic widths
 grow with it because a 50-symbol answer that draws on a 30-candidate channel cannot cover
 more than the channel saw; the head of every channel is unchanged for small `K`.

@@ -4,6 +4,7 @@
   "error.repo_not_indexed": "Repository '{repo}' has not been indexed yet.",
   "error.invalid_repo_url": "Invalid repository URL: {detail}",
   "error.remote_index_failed": "Failed to index remote repository '{url}': {detail}",
+  "error.semantic_zero_vector": "The query embedding is a zero vector; semantic search was skipped.",
   "coverage.high": "High confidence: the selection agrees on {strong_anchor_count} well-evidenced anchor(s) out of {anchor_count}.",
   "coverage.medium": "Medium confidence: anchors are only partially corroborated; reasoning over a wider context is advised.",
   "coverage.low": "Low confidence: no well-evidenced anchor (weak or single-source hits only); human disambiguation is recommended.",
