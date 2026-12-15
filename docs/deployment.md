@@ -172,6 +172,7 @@ Every setting is an environment variable prefixed `BCE_`, also read from `.env`.
 | `BCE_DB_NAME` | `bce` | |
 | `BCE_DB_USER` | `bce` | |
 | `BCE_DB_PASSWORD` | `bce` | change outside local development |
+| `BCE_DB_CONNECT_TIMEOUT` | `5` | PostgreSQL connection timeout in positive whole seconds; falls back to `PGCONNECT_TIMEOUT` if set |
 | `BCE_GRAPH_NAME` | `code_graph` | Apache AGE graph name |
 
 ### Indexing and git
