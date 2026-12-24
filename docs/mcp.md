@@ -123,9 +123,11 @@ Cursor's `beforeSubmitPrompt` can only allow or block a prompt, so under Cursor 
 carries the whole instruction and the agent makes the one call itself. `bce precontext`
 reads the hook JSON on stdin, runs `get_context_for_task` once for the prompt (skipping
 prompts under 20 characters and slash commands), and prints the context block capped at
-Claude Code's 10 000-character limit. It fails open: an unreachable database means a
-prompt without context, never a blocked prompt. `bce precontext --task "…"` prints the same
-block for inspection.
+Claude Code's 10 000-character limit. If a database connection fails or reaches its
+connection timeout, the hook skips context and lets the prompt proceed. Connections time
+out after 5 seconds by default; see `BCE_DB_CONNECT_TIMEOUT` in [database settings](deployment.md#database).
+This setting does not limit how long a query takes after connecting. `bce precontext --task "…"`
+prints the same block for inspection.
 
 A client without database access (a container, a laptop against a team server) can get the
 block from a server instead: `POST /v1/precontext` on `bce serve` and on `bce serve-mcp

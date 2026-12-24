@@ -28,7 +28,11 @@ def connection(settings: Settings | None = None) -> Iterator[psycopg.Connection]
     symbols). Custom planning costs a fraction of a millisecond per statement.
     """
     settings = settings or get_settings()
-    conn = psycopg.connect(settings.dsn, options="-c plan_cache_mode=force_custom_plan")
+    conn = psycopg.connect(
+        settings.dsn,
+        options="-c plan_cache_mode=force_custom_plan",
+        connect_timeout=settings.db_connect_timeout,
+    )
     try:
         yield conn
     finally:

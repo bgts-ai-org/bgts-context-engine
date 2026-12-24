@@ -38,6 +38,10 @@ class Settings(BaseSettings):
     db_name: str = "bce"
     db_user: str = "bce"
     db_password: str = "bce"
+    db_connect_timeout: int = Field(
+        default=5,
+        validation_alias=AliasChoices("BCE_DB_CONNECT_TIMEOUT", "PGCONNECT_TIMEOUT"),
+    )
 
     # Apache AGE graph name (single graph in v1).
     graph_name: str = "code_graph"

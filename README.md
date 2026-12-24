@@ -143,7 +143,8 @@ bce --version   # must work in a new terminal, with no venv activated
 
 Every MCP client uses the same stdio command plus the database in the environment. Do not
 leave `bce serve-mcp` running in a terminal for the editor: stdout is the protocol, so the
-process stays silent, and the IDE starts its own copy.
+process stays silent, and the IDE starts its own copy. PostgreSQL connections use a
+5-second timeout by default; see the [database settings](docs/deployment.md#database).
 
 **One command per editor.** Run it in the project the agent works on (the repository you
 indexed), pointing at the engine's `.env`:
