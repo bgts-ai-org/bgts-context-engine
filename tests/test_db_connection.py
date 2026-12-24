@@ -15,7 +15,11 @@ from bce.storage.relational import db
     [
         (None, None, 5),
         (None, "3", 3),
+        (None, "0", 0),
+        (None, "-1", -1),
         ("7", "3", 7),
+        ("7", "0", 7),
+        ("0", "3", 0),
     ],
 )
 def test_connection_passes_timeout_to_psycopg(

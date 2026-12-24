@@ -40,7 +40,6 @@ class Settings(BaseSettings):
     db_password: str = "bce"
     db_connect_timeout: int = Field(
         default=5,
-        ge=1,
         validation_alias=AliasChoices("BCE_DB_CONNECT_TIMEOUT", "PGCONNECT_TIMEOUT"),
     )
 
